@@ -24,4 +24,4 @@ jobs:
       - name: Print environment variables
         run: |
           echo "USER1: $USER1"
-          echo "USER2: $USER2
+          echo "USER2: $USER2"
