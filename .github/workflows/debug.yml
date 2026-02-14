@@ -1,0 +1,27 @@
+name: debug workflow
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+env:
+  USER1: "foo"
+  USER2: "bar"
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: set username
+        run: |
+          echo "USER1=foo" >> $GITHUB_ENV
+      - name: print user2
+        run: echo "USER2=$USER2"
+        
+      - name: Print environment variables
+        run: |
+          echo "USER1: $USER1"
+          echo "USER2: $USER2
